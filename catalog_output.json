@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "items": [
+    {
+      "item_id": "1-305",
+      "name": "Аудитория 305",
+      "category": "Лекционная",
+      "year": 2018,
+      "building": "Корпус 1",
+      "capacity": 60
+    },
+    {
+      "item_id": "1-204",
+      "name": "Аудитория 204",
+      "category": "Семинарская",
+      "year": 2016,
+      "building": "Корпус 1",
+      "capacity": 32
+    }
+  ]
+}

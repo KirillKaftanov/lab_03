@@ -1,4 +1,4 @@
-"""Каталог учебных аудиторий и поиск по нему."""
+'''каталог учебных аудиторий и поиск по нему'''
 
 from collections.abc import Iterator
 
@@ -7,17 +7,17 @@ from .errors import DuplicateIdError, InvalidClassroomError, ItemNotFoundError
 
 
 class Catalog:
-    """Хранит аудитории и перебирает их в порядке добавления."""
+    '''хранит аудитории и перебирает их в порядке добавления'''
 
     def __init__(self) -> None:
         self._items: dict[str, Classroom] = {}
 
     def add(self, item: Classroom) -> None:
         if not isinstance(item, Classroom):
-            raise InvalidClassroomError("В каталог можно добавить только аудиторию.")
+            raise InvalidClassroomError('В каталог можно добавить только аудиторию')
 
         if item.item_id in self._items:
-            raise DuplicateIdError(f"Аудитория с ID {item.item_id!r} уже есть.")
+            raise DuplicateIdError(f'Аудитория с ID {item.item_id!r} уже есть')
 
         self._items[item.item_id] = item
 
@@ -25,13 +25,13 @@ class Catalog:
         try:
             return self._items[item_id]
         except KeyError:
-            raise ItemNotFoundError(f"Аудитория с ID {item_id!r} не найдена.") from None
+            raise ItemNotFoundError(f'Аудитория с ID {item_id!r} не найдена') from None
 
     def remove(self, item_id: str) -> None:
         try:
             del self._items[item_id]
         except KeyError:
-            raise ItemNotFoundError(f"Аудитория с ID {item_id!r} не найдена.") from None
+            raise ItemNotFoundError(f'Аудитория с ID {item_id!r} не найдена') from None
 
     def find_by_category(self, category: str) -> list[Classroom]:
         result = []
